@@ -27,11 +27,11 @@
 .art-topline,.art-bottomline { display:flex; align-items:center; justify-content:space-between; color:#777d70; font-size:8px; font-weight:700; letter-spacing:1.7px; }
 .art-bottomline { color:#8d9285; }
 .art-spark { color:var(--lime); font-size:22px; animation:spark-turn 14s linear infinite; }
-.orbit-stage { position:relative; width:min(100%,520px); aspect-ratio:1; margin:0 auto; display:grid; place-items:center; }
-.orbit { position:absolute; border:1px solid rgba(200,255,77,.2); border-radius:50%; }
-.orbit-one { width:48%; height:48%; border-color:rgba(200,255,77,.28); animation:orbit-turn 28s linear infinite; }
-.orbit-two { width:72%; height:72%; border-color:rgba(242,243,239,.13); transform:rotate(-28deg) scaleY(.66); animation:orbit-turn 36s linear infinite reverse; }
-.orbit-three { width:94%; height:94%; border-color:rgba(242,243,239,.09); transform:rotate(38deg) scaleY(.58); animation:orbit-turn 48s linear infinite; }
+.orbit-stage { position:relative; width:min(100%,520px); aspect-ratio:1; margin:0 auto; display:grid; place-items:center; perspective:900px; transform:rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style:preserve-3d; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+.orbit { position:absolute; border:1px solid rgba(200,255,77,.2); border-radius:50%; transform-style:preserve-3d; }
+.orbit-one { width:48%; height:48%; border-color:rgba(200,255,77,.28); transform:translateZ(35px); animation:orbit-turn 28s linear infinite; }
+.orbit-two { width:72%; height:72%; border-color:rgba(242,243,239,.13); transform:rotateX(62deg) rotateZ(-28deg) translateZ(-18px); animation:orbit-turn 36s linear infinite reverse; }
+.orbit-three { width:94%; height:94%; border-color:rgba(242,243,239,.09); transform:rotateX(70deg) rotateZ(38deg) translateZ(-36px); animation:orbit-turn 48s linear infinite; }
 .orbit-core { width:34%; height:34%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:1px solid rgba(200,255,77,.35); border-radius:50%; background:radial-gradient(circle at 50% 35%, #292e1e, #171a13 68%); box-shadow:0 0 90px rgba(200,255,77,.1), inset 0 0 40px rgba(200,255,77,.06); animation:core-float 5s ease-in-out infinite; }
 .core-mark { color:#f1f2ec; font-size:clamp(42px,5vw,72px); line-height:.9; font-weight:700; letter-spacing:-8px; padding-right:8px; }
 .core-mark span { color:var(--lime); }
