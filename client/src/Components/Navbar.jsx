@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import '../Styles/Navbar.css';
 
 const links = [
+  ['Team', 'team'],
   ['About', 'about'],
   ['Expertise', 'services'],
   ['Work', 'projects'],
