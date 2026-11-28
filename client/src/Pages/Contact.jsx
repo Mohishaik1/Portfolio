@@ -42,7 +42,7 @@ const Contact = () => {
         <h2 className="contact-title">Let’s make<br /><span>it matter.</span></h2>
         <p className="contact-copy">Have a project, a challenge or an interesting idea? Tell me a little about it. I’d love to hear what you’re working on.</p>
         <a className="contact-email" href="mailto:fuigitiveknight@gmail.com">fuigitiveknight@gmail.com <span>↗</span></a>
-        <div className="contact-socials"><a href="https://github.com/Mohishaik1" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
+        <div className="contact-socials"><a href="https://github.com/Mohishaik1" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
       </div>
       <form className="contact-form reveal" onSubmit={handleSubmit}>
         <label htmlFor="name">YOUR NAME</label><input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="How should I call you?" required />
