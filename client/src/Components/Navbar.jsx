@@ -36,7 +36,7 @@ const Navbar = () => {
           {links.map(([label, id]) => (
             <button key={id} onClick={() => scrollTo(id)}>{label}</button>
           ))}
-          <a className="nav-availability" href="mailto:hello@mohiddinsharieff.xyz">
+          <a className="nav-availability" href="mailto:fuigitiveknight@gmail.com">
             <span /> Available for projects
           </a>
         </div>
