@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Navbar from './Components/Navbar.jsx';
 import Footer from './Components/Footer.jsx';
 import Home from './Pages/Home.jsx';
+import Team from './Pages/Team.jsx';
 import About from './Pages/About.jsx';
 import Services from './Pages/Services.jsx';
 import Projects from './Pages/Projects.jsx';
@@ -31,5 +32,5 @@ function MotionLayer() {
   }, []);
   return <div className={`custom-cursor ${cursor.visible?'cursor-visible':''} ${cursor.active?'cursor-active':''}`} style={{ transform:`translate3d(${cursor.x}px,${cursor.y}px,0) translate(-50%,-50%)` }} aria-hidden="true" />;
 }
-const App = () => <div className="portfolio-shell"><MotionLayer /><Navbar /><main><Home /><About /><Services /><Projects /><Contact /></main><Footer /></div>;
+const App = () => <div className="portfolio-shell"><MotionLayer /><Navbar /><main><Home /><Team /><About /><Services /><Projects /><Contact /></main><Footer /></div>;
 export default App;
