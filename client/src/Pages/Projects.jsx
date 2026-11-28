@@ -1,62 +1,15 @@
-import React from 'react'
-
-const Projects = () => {
-  const projects = []
-
-  return (
-    <section id="projects" className="min-h-screen py-12 sm:py-16 md:py-20 bg-gray-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="text-center mb-10 sm:mb-12 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-            My <span className="text-blue-400">Projects</span>
-          </h2>
-          <div className="w-24 h-1 bg-blue-400 mx-auto mb-3 sm:mb-4"></div>
-          <p className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto px-4">
-            A showcase of my recent work and projects
-          </p>
-        </div>
-
-        {projects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="flex flex-col bg-gray-700 rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
-              >
-                <div className="bg-gray-600 p-8 sm:p-10 md:p-12 text-center text-5xl sm:text-6xl flex items-center justify-center min-h-[200px] sm:min-h-[250px]">
-                  {project.image}
-                </div>
-                <div className="flex flex-col p-5 sm:p-6 flex-grow">
-                  <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-blue-400">{project.title}</h3>
-                  <p className="text-sm sm:text-base text-gray-300 mb-3 sm:mb-4 leading-relaxed flex-grow">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
-                    {project.tech.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-2 sm:px-3 py-1 bg-blue-600 rounded-full text-xs sm:text-sm font-semibold"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <button className="text-blue-400 hover:text-blue-300 font-semibold transition-colors text-sm sm:text-base self-start">
-                    View Project →
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16">
-            <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">🚀</div>
-            <p className="text-lg sm:text-xl text-gray-400 mb-2 sm:mb-4">Projects coming soon!</p>
-            <p className="text-sm sm:text-base text-gray-500">Check back later to see my latest work.</p>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
-export default Projects
-
+import React from 'react';
+const projects = [
+  { number:'01', client:'THRIVEWELL HEALTHCARE SERVICES', title:'Making home healthcare easier to discover.', category:'HEALTHCARE · PAID SOCIAL', description:'Social media management and Meta Ads support for a Hyderabad-based home healthcare service, with a focus on caregiver services and relevant enquiries.', accent:'project-lime', mark:'TW', link:'https://thrivewell-healthcare.in' },
+  { number:'02', client:'INCYGYS AUTOMATIONS', title:'Campaigns built around qualified demand.', category:'AUTOMATION · PERFORMANCE', description:'Digital campaign strategy, Meta Ads management and lead-generation activity for automation products and solutions.', accent:'project-cream', mark:'IA', link:'https://incygys.com' },
+  { number:'03', client:'MOHIDDIN SHARIEFF', title:'A portfolio made to keep evolving.', category:'PERSONAL BRAND · WEB', description:'A new digital home bringing together marketing strategy, selected work and the thinking behind each project.', accent:'project-grey', mark:'M.', link:'https://mohiddinsharieff.xyz' },
+];
+const Projects = () => <section id="projects" className="section-wrap projects-section"><div className="section-inner">
+  <div className="section-eyebrow reveal"><span>03 / SELECTED WORK</span><i /></div>
+  <div className="projects-heading-row reveal"><h2 className="section-heading">Work that<br /><span className="muted-heading">moves things forward.</span></h2><p className="services-intro">A selection of brands and digital work I’ve contributed to. More case studies will be added as projects are documented.</p></div>
+  <div className="project-grid">{projects.map((project) => <article className="project-card reveal" key={project.number}>
+    <a className={`project-visual ${project.accent}`} href={project.link} target="_blank" rel="noreferrer" aria-label={`Visit ${project.client}`}><span className="project-visual-top"><span>CASE / {project.number}</span><span>↗</span></span><span className="project-monogram">{project.mark}</span><span className="project-visual-bottom">{project.category}</span></a>
+    <div className="project-meta"><span>{project.client}</span><span>{project.number} / 03</span></div><h3>{project.title}</h3><p>{project.description}</p><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore project <span>↗</span></a>
+  </article>)}</div>
+</div></section>;
+export default Projects;
