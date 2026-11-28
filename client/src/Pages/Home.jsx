@@ -1,39 +1,107 @@
-import React from 'react'
-import '../Styles/Navbar.css'
+import React, { useEffect } from 'react';
+import '../Styles/Home.css';
+
+const ArrowUpRight = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 const Home = () => {
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.16 }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-900 via-gray-800 to-gray-900 text-white pt-16 md:pt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 w-full">
-        <div className="flex flex-col items-center justify-center text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 animate-fade-in leading-tight">
-            Hello! I'm <span className="text-blue-400 block sm:inline">Mohiddin Sharieff</span>
+    <section className="home-hero" id="home">
+      <div className="hero-grain" aria-hidden="true" />
+      <div className="hero-wrap">
+        <div className="hero-copy">
+          <div className="hero-kicker">
+            <span className="status-dot" />
+            <span>INDEPENDENT DIGITAL MARKETER</span>
+            <span className="kicker-line" />
+            <span className="kicker-location">HYDERABAD, IN</span>
+          </div>
+
+          <h1 className="hero-title">
+            I make digital<br />
+            <span className="title-outline">work</span> <span className="title-accent">work</span><span className="title-period">.</span>
           </h1>
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-3 sm:mb-4 max-w-3xl mx-auto px-4">
-            Product Developer & Digital Marketing Specialist
+
+          <p className="hero-description">
+            I'm <strong>Mohiddin Sharieff</strong> — a digital marketer focused on
+            building thoughtful strategies, meaningful experiences and measurable
+            growth for ambitious brands.
           </p>
-          <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-6 sm:mb-8 max-w-2xl mx-auto px-4 leading-relaxed">
-            Welcome to my personal portfolio website where I showcase my projects and skills.
-            Feel free to explore and get in touch!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full sm:w-auto px-4">
-            <button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base"
-            >
-              View My Work
-            </button>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent border-2 border-blue-600 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
-            >
-              Get In Touch
-            </button>
+
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">
+              Explore my work <ArrowUpRight />
+            </a>
+            <a className="button-text" href="#contact">
+              Let’s talk <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div className="hero-footnote">
+            <span>STRATEGY</span><i /> <span>CREATIVITY</span><i /> <span>PERFORMANCE</span>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
 
-export default Home
+        <div className="hero-art" aria-label="Abstract motion graphic representing connected digital growth">
+          <div className="art-topline">
+            <span>THINK CLEAR. MOVE BOLD.</span>
+            <span>01 / 05</span>
+          </div>
+          <div className="orbit-stage">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+            <div className="orbit orbit-three" />
+            <div className="orbit-core">
+              <span className="core-mark">M<span>.</span></span>
+              <span className="core-caption">DIGITAL<br />MINDSET</span>
+            </div>
+            <span className="orbit-node node-one" />
+            <span className="orbit-node node-two" />
+            <span className="orbit-node node-three" />
+            <span className="orbit-node node-four" />
+            <span className="orbit-label label-one">INSIGHT</span>
+            <span className="orbit-label label-two">IMPACT</span>
+          </div>
+          <div className="art-bottomline">
+            <span>IDEAS INTO ACTION</span>
+            <span className="art-spark">✳</span>
+            <span>SCROLL TO EXPLORE</span>
+          </div>
+        </div>
+
+        <a className="scroll-cue" href="#about" aria-label="Scroll to about section">
+          <span className="scroll-cue-line" />
+          <span>SCROLL TO DISCOVER</span>
+        </a>
+      </div>
+
+      <div className="hero-index" aria-hidden="true">MS — 2026</div>
+    </section>
+  );
+};
+
+export default Home;
