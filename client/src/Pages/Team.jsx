@@ -1,4 +1,5 @@
 import React from 'react';
+import '../Styles/Team.css';
 
 const members = [
   { id:'01', initials:'MS', name:'Mohiddin Sharieff', role:'Founder · BDM Agency', focus:'Performance Marketer & Software Developer', note:'Building the strategy, systems and digital experiences that move brands forward.', tags:['STRATEGY','PERFORMANCE','DEVELOPMENT'], featured:true },
