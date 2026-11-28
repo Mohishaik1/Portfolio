@@ -87,3 +87,33 @@
   .orbit,.orbit-core,.art-spark,.scroll-cue-line { animation:none; }
   .hero-copy,.hero-art { animation:none; }
 }
+
+
+/* Scroll-linked zoom: sections breathe in as they enter and recede as they leave */
+@supports (animation-timeline: view()) {
+  .section-wrap {
+    animation: section-scroll-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+    transform-origin: 50% 50%;
+  }
+  @keyframes section-scroll-zoom {
+    0% { transform: scale(.965); opacity: .78; }
+    35% { transform: scale(1); opacity: 1; }
+    72% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(.965); opacity: .78; }
+  }
+  .home-hero {
+    animation: hero-scroll-recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+    transform-origin: 50% 50%;
+  }
+  @keyframes hero-scroll-recede {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(.9); opacity: .45; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-wrap,.home-hero { animation:none !important; transform:none !important; opacity:1 !important; }
+}
