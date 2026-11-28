@@ -22,12 +22,12 @@ const Navbar = () => {
   }
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <nav className={`flex fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled ? 'bg-gray-900/95 backdrop-blur-sm shadow-lg' : 'bg-gray-900'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <button
               onClick={() => scrollToSection('home')}
               className="text-xl sm:text-2xl font-bold text-white hover:text-blue-400 transition-colors"
