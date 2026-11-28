@@ -3,7 +3,7 @@ const services = [
   { number:'01', title:'Paid media', text:'Meta Ads and Google Ads campaigns designed to reach the right audience, generate demand and improve lead quality.', tags:'META ADS · GOOGLE ADS · LEAD GENERATION' },
   { number:'02', title:'Search strategy', text:'Practical SEO built around technical foundations, useful content and stronger organic visibility.', tags:'TECHNICAL SEO · ON-PAGE · CONTENT' },
   { number:'03', title:'Analytics & tracking', text:'Measurement setups that connect marketing activity to meaningful actions and clearer decisions.', tags:'GA4 · GTM · CONVERSION TRACKING' },
-  { number:'04', title:'Web experiences', text:'Responsive WordPress websites and landing pages that make it easier for visitors to take action.', tags:'WORDPRESS · LANDING PAGES · UX' },
+  { number:'04', title:'Web experiences', text:'Responsive websites and landing pages that make it easier for visitors to take action.', tags:' React Js · WORDPRESS · LANDING PAGES · UX' },
 ];
 const Services = () => <section id="services" className="section-wrap services-section"><div className="section-inner">
   <div className="section-eyebrow reveal"><span>02 / WHAT I DO</span><i /></div>
