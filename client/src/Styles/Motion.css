@@ -34,3 +34,40 @@
   .custom-cursor,.cursor-ring,.cursor-crosshair { display:none; }
   .section-wrap > .section-inner,.section-wrap > .section-inner > .team-heading-row,.hero-grain,.hero-art { transform:none !important; }
 }
+
+/* Scroll-linked 3D staging — progressive enhancement for modern browsers */
+@supports (animation-timeline: view()) {
+  .section-wrap > .section-inner {
+    animation: section-depth-scroll linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes section-depth-scroll {
+    0% { transform:translate3d(0,28px,-70px) rotateX(2.5deg) scale(.965); opacity:.72; }
+    28%,72% { transform:translate3d(0,0,0) rotateX(0) scale(1); opacity:1; }
+    100% { transform:translate3d(0,-24px,-55px) rotateX(-2deg) scale(.97); opacity:.76; }
+  }
+  .project-card {
+    animation: project-float-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+  @keyframes project-float-in {
+    from { opacity:.35; transform:translate3d(0,55px,-90px) rotateX(7deg); }
+    to { opacity:1; transform:translate3d(0,0,0) rotateX(0); }
+  }
+}
+@keyframes cursor-tap {
+  0% { transform:translate(-50%,-50%) scale(1); }
+  45% { transform:translate(-50%,-50%) scale(.72); }
+  100% { transform:translate(-50%,-50%) scale(1); }
+}
+.cursor-ring.cursor-clicking { animation:cursor-tap .24s cubic-bezier(.2,.7,.2,1); }
+@media (max-width:700px) {
+  .section-wrap > .section-inner { transform:none; }
+  .team-card:hover { transform:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .section-wrap > .section-inner,.project-card { animation:none !important; }
+  .cursor-ring.cursor-clicking { animation:none; }
+}
